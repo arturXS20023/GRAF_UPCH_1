@@ -1,0 +1,62 @@
+[
+  {
+    "username": "admin1",
+    "password": "@mt0G5oCFy$G_!vw",
+    "role": "admin",
+    "full_name": "Администратор 1"
+  },
+  {
+    "username": "admin2",
+    "password": "1V-Xv2X%SKkFAjFK",
+    "role": "admin",
+    "full_name": "Администратор 2"
+  },
+  {
+    "username": "admin3",
+    "password": "bCXY6E$O-ubEB!3k",
+    "role": "admin",
+    "full_name": "Администратор 3"
+  },
+  {
+    "username": "admin4",
+    "password": "yt@tC7UakTXLkBoB",
+    "role": "admin",
+    "full_name": "Администратор 4"
+  },
+  {
+    "username": "admin5",
+    "password": "g!oOYtZuwVJ8aQrb",
+    "role": "admin",
+    "full_name": "Администратор 5"
+  },
+  {
+    "username": "staff1",
+    "password": "RW_3XjpftV1cGAJ3",
+    "role": "staff",
+    "full_name": "Сотрудник 1"
+  },
+  {
+    "username": "staff2",
+    "password": "OFd%B0I7Nj6UR712",
+    "role": "staff",
+    "full_name": "Сотрудник 2"
+  },
+  {
+    "username": "staff3",
+    "password": "9@Pc5rq9vurTZHpt",
+    "role": "staff",
+    "full_name": "Сотрудник 3"
+  },
+  {
+    "username": "staff4",
+    "password": "PKmR69pqZuZM57dL",
+    "role": "staff",
+    "full_name": "Сотрудник 4"
+  },
+  {
+    "username": "staff5",
+    "password": "_MgyV_T#Ou%h@3v0",
+    "role": "staff",
+    "full_name": "Сотрудник 5"
+  }
+]

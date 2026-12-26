@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ГРАФ: УПЧ</title>
+<style>
+:root{--green:#65b82e;--green2:#eaf6e2;--blue:#2878b9;--blue2:#e8f2fa;--ink:#1d2730;--muted:#75808a;--line:#e4e9ed;--bg:#f4f6f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Arial,sans-serif}
+header{background:#20272d;color:white;padding:13px max(16px,calc((100% - 1100px)/2));display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.logo{background:linear-gradient(135deg,#82d13d,#42a91e);color:#13210c;font-weight:900;padding:9px 12px;border-radius:7px;font-size:19px}
+header strong{font-size:18px}header small{display:block;color:#c5cbd0}.spacer{flex:1}
+button,.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--green);color:white;font-weight:700;cursor:pointer}
+button.secondary{background:#e9edf0;color:#25313a}button.blue{background:var(--blue)}button.danger{background:#c64c4c}
+main{max-width:1100px;margin:22px auto;padding:0 15px}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:16px;box-shadow:0 3px 14px #16202a0a}
+.hero{text-align:center;background:linear-gradient(110deg,#f3f8e9,#fff);padding:22px}
+.hero h1{margin:0 0 8px;font-size:26px}.datebar{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.datebar input{font-size:18px;font-weight:700;padding:9px;border:1px solid var(--line);border-radius:8px}
+.count{color:#e18442;font-size:23px;font-weight:800;margin:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.tabs button{background:#e9edf0;color:#33404a}.tabs button.active{background:#25313a;color:white}
+.filters{display:flex;align-items:center;gap:15px;flex-wrap:wrap;color:#53606a}
+.card{border:1px solid var(--line);border-left:7px solid var(--green);border-radius:11px;padding:14px;margin:12px 0;background:white}
+.card.info{border-left-color:var(--blue)}.card.pending{opacity:.9;border-style:dashed}
+.cardtop{display:flex;gap:10px;align-items:flex-start}.cardtop h3{margin:0;color:#225b7c;font-size:18px;flex:1}
+.kind{font-size:12px;font-weight:800;color:#268345}.info .kind{color:var(--blue)}
+.status{font-size:13px;font-weight:700;color:#39883c;margin:5px 0 10px}.pending .status{color:#b87923}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px dotted var(--line);border-bottom:1px dotted var(--line);padding:10px 0}
+.meta span,.muted{color:var(--muted);font-size:13px;display:block}.address{margin-top:9px}.address a{color:#246da2}
+.details{display:none;border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.details.open{display:block}
+.person{display:inline-block;background:#eef3f6;border-radius:8px;padding:6px 9px;margin:4px 5px 4px 0;color:#26485c}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+form.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:13px;color:#59656e}input,textarea,select{width:100%;margin-top:5px;border:1px solid #d5dde2;border-radius:8px;padding:10px;font:inherit;background:white}
+textarea{min-height:75px;resize:vertical}.wide{grid-column:1/-1}
+.login{max-width:420px;margin:8vh auto}.login h1{text-align:center}
+.hidden{display:none!important}.employee{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+footer{text-align:center;color:#89939b;font-size:12px;padding:22px}
+@media(max-width:650px){main{margin:12px auto}.panel{padding:14px}.meta{grid-template-columns:1fr 1fr}form.grid{grid-template-columns:1fr}.wide{grid-column:auto}.cardtop h3{font-size:16px}}
+@media print{header,.tabs,.filters,.actions,.no-print,footer{display:none!important}body{background:white}.panel,.card{box-shadow:none;break-inside:avoid}main{max-width:none;margin:0;padding:0}.card{margin:6px 0}}
+</style></head>
+<body>
+<header><div class="logo">УПЧ</div><div><strong>ГРАФ: Уполномоченный по правам человека</strong><small id="userline">Планирование съёмок и мероприятий</small></div><div class="spacer"></div><button id="logout" class="secondary hidden">Выйти</button></header>
+<main>
+<section id="login" class="panel login"><h1>Вход в ГРАФ: УПЧ</h1><p class="muted">Введите логин и пароль сотрудника.</p><label>Логин<input id="loginName" autocomplete="username"></label><label style="margin-top:10px">Пароль<input id="loginPass" type="password" autocomplete="current-password"></label><p id="loginError" style="color:#c44"></p><button id="loginBtn" style="width:100%">Войти</button><details style="margin-top:15px"><summary>Первоначальные аккаунты</summary><p class="muted">Список логинов и паролей находится в отдельном файле, переданном вместе с HTML.</p></details></section>
+<section id="app" class="hidden">
+<div class="panel hero"><h1>График на дату</h1><div class="datebar"><button class="secondary" id="prev">←</button><input type="date" id="day"><button class="secondary" id="next">→</button></div><div class="count" id="count">Активных: 0</div><div class="actions" style="justify-content:center"><button id="newBtn">+ Новая запись</button><button class="secondary" id="weekBtn">Показать неделю</button><button class="secondary" id="monthPdf">Печать / PDF за месяц</button></div></div>
+<div class="tabs"><button class="active" data-tab="schedule">График</button><button data-tab="employees">Сотрудники</button><button data-tab="pending" id="pendingTab">На подтверждении</button></div>
+<section id="scheduleView" class="panel"><div class="filters"><label><input type="checkbox" id="showInfo" checked style="width:auto"> Показывать «Для информации»</label><label><input type="checkbox" id="showPending" style="width:auto"> Мои черновики</label><span class="muted">Зелёный — основная съёмка · синий — для информации</span></div><div id="entries"></div></section>
+<section id="employeesView" class="panel hidden"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Сотрудники</h2><button id="addEmployee" class="admin-only">Добавить сотрудника</button></div><div id="employeeList"></div></section>
+<section id="pendingView" class="panel hidden"><h2>Заявки на подтверждение</h2><div id="pendingList"></div></section>
+<section id="editor" class="panel hidden"><h2 id="editorTitle">Новая запись</h2><form class="grid" id="entryForm">
+<input type="hidden" id="editId"><label>Тип записи<select id="kind"><option value="shoot">Основная съёмка</option><option value="info">Мероприятие «Для информации»</option></select></label><label>Дата<input type="date" id="fDate" required></label>
+<label class="wide">Название / что снимаем<input id="title" required></label><label>Время выезда<input type="time" id="departure"></label><label>Начало<input type="time" id="start"></label><label>Возвращение<input type="text" id="returnTime" placeholder="Например, 18:30"></label><label>Адрес (если выезд)<input id="address"></label><label>Задачи / подробности<textarea id="tasks"></textarea></label><label>Участники (выберите сотрудников)<select id="people" multiple size="5"></select></label><label>Ответственный<input id="responsible"></label><label>Автомобиль<input id="car"></label><label>Водитель<input id="driver"></label><div class="wide actions"><button type="submit">Сохранить</button><button type="button" class="secondary" id="cancelEdit">Отмена</button></div></form></section>
+</section>
+</main><footer>ГРАФ: УПЧ</footer>
+<script>
+const ACCOUNTS=[
+{u:'admin1',p:'@mt0G5oCFy$G_!vw',role:'admin',name:'Администратор 1'},
+{u:'admin2',p:'1V-Xv2X%SKkFAjFK',role:'admin',name:'Администратор 2'},
+{u:'admin3',p:'bCXY6E$O-ubEB!3k',role:'admin',name:'Администратор 3'},
+{u:'admin4',p:'yt@tC7UakTXLkBoB',role:'admin',name:'Администратор 4'},
+{u:'admin5',p:'g!oOYtZuwVJ8aQrb',role:'admin',name:'Администратор 5'},
+{u:'staff1',p:'RW_3XjpftV1cGAJ3',role:'staff',name:'Сотрудник 1'},
+{u:'staff2',p:'OFd%B0I7Nj6UR712',role:'staff',name:'Сотрудник 2'},
+{u:'staff3',p:'9@Pc5rq9vurTZHpt',role:'staff',name:'Сотрудник 3'},
+{u:'staff4',p:'PKmR69pqZuZM57dL',role:'staff',name:'Сотрудник 4'},
+{u:'staff5',p:'_MgyV_T#Ou%h@3v0',role:'staff',name:'Сотрудник 5'}];
+let current=null,weekMode=false,tab='schedule';
+const $=id=>document.getElementById(id), esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let entries=load('upch_entries',[]),employees=load('upch_employees',[]);
+function isAdmin(){return current?.role==='admin'}function today(){return new Date().toISOString().slice(0,10)}
+function showApp(){ $('login').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');$('userline').textContent=current.name+' · '+(isAdmin()?'Администратор':'Сотрудник');document.querySelectorAll('.admin-only').forEach(x=>x.classList.toggle('hidden',!isAdmin()));$('pendingTab').classList.toggle('hidden',!isAdmin());$('day').value ||=today();render();renderEmployees()}
+function login(){let a=ACCOUNTS.find(x=>x.u===$('loginName').value.trim()&&x.p===$('loginPass').value);if(!a){$('loginError').textContent='Неверный логин или пароль';return}current=a;sessionStorage.setItem('upch_session',a.u);showApp()}
+$('loginBtn').onclick=login;$('loginPass').onkeydown=e=>{if(e.key==='Enter')login()};
+$('logout').onclick=()=>{current=null;sessionStorage.removeItem('upch_session');$('app').classList.add('hidden');$('login').classList.remove('hidden');$('logout').classList.add('hidden')};
+function visibleDates(){let d=new Date($('day').value+'T12:00:00');if(weekMode){let wd=(d.getDay()+6)%7;d.setDate(d.getDate()-wd);return Array.from({length:7},(_,i)=>{let x=new Date(d);x.setDate(d.getDate()+i);return x.toISOString().slice(0,10)})}return [$('day').value]}
+function render(){let dates=visibleDates(),mine=$('showPending').checked;let list=entries.filter(e=>dates.includes(e.date)&&(e.status==='approved'||(mine&&e.status==='pending'&&e.owner===current.u))).filter(e=>$('showInfo').checked||e.kind!=='info').sort((a,b)=>a.date.localeCompare(b.date)||((a.kind==='info')-(b.kind==='info'))||(a.departure||'').localeCompare(b.departure||''));$('count').textContent='Активных: '+list.filter(e=>e.status==='approved').length;$('entries').innerHTML=list.length?list.map(card).join(''): '<p class="muted">На выбранную дату записей нет.</p>'}
+function card(e){let info=e.kind==='info',people=(e.people||[]).map(n=>`<span class="person">${esc(n)}</span>`).join('');let canEdit=isAdmin()||(e.status==='pending'&&e.owner===current.u);return `<article class="card ${info?'info':''} ${e.status==='pending'?'pending':''}"><div class="cardtop"><h3>${esc(e.title)}</h3><span>${esc(e.id)}</span></div><div class="kind">${info?'ДЛЯ ИНФОРМАЦИИ':'ОСНОВНАЯ СЪЁМКА'}</div><div class="status">${e.status==='pending'?'ОЖИДАЕТ ПОДТВЕРЖДЕНИЯ':'ОПУБЛИКОВАНО'}</div><div class="meta"><div><span>Выезд</span>${esc(e.departure||'—')}</div><div><span>Начало</span>${esc(e.start||'—')}</div><div><span>Возвращение</span>${esc(e.returnTime||'—')}</div></div>${e.address?`<div class="address"><span class="muted">Адрес</span><a target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=${encodeURIComponent(e.address)}">${esc(e.address)} ↗</a></div>`:''}<button class="secondary" style="margin-top:10px" onclick="this.nextElementSibling.classList.toggle('open')">⌄ Подробности</button><div class="details"><p><b>Задачи:</b><br>${esc(e.tasks||'—')}</p><p><b>Участники:</b><br>${people||'—'}</p><p><b>Автомобиль:</b> ${esc(e.car||'—')} · <b>Водитель:</b> ${esc(e.driver||'—')}</p><p><b>Ответственный:</b> ${esc(e.responsible||'—')}</p></div><div class="actions">${canEdit?`<button class="secondary" onclick="editEntry('${e.id}')">Редактировать</button>`:''}${isAdmin()&&e.status==='pending'?`<button onclick="approve('${e.id}')">Подтвердить</button><button class="danger" onclick="removeEntry('${e.id}')">Отклонить</button>`:''}${isAdmin()&&e.status==='approved'?`<button class="danger" onclick="removeEntry('${e.id}')">Удалить</button>`:''}</div></article>`}
+$('newBtn').onclick=()=>openEditor();$('cancelEdit').onclick=()=>$('editor').classList.add('hidden');$('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);$('day').onchange=render;$('showInfo').onchange=render;$('showPending').onchange=render;
+function shift(n){let d=new Date($('day').value+'T12:00:00');d.setDate(d.getDate()+n*(weekMode?7:1));$('day').value=d.toISOString().slice(0,10);render()}
+$('weekBtn').onclick=()=>{weekMode=!weekMode;$('weekBtn').textContent=weekMode?'Показать один день':'Показать неделю';render()};
+$('monthPdf').onclick=()=>window.print();
+function openEditor(e=null){$('editor').classList.remove('hidden');$('editorTitle').textContent=e?'Редактировать запись':'Новая запись';$('editId').value=e?.id||'';$('kind').value=e?.kind||'shoot';$('fDate').value=e?.date||$('day').value;$('title').value=e?.title||'';$('departure').value=e?.departure||'';$('start').value=e?.start||'';$('returnTime').value=e?.returnTime||'';$('address').value=e?.address||'';$('tasks').value=e?.tasks||'';$('responsible').value=e?.responsible||current.name;$('car').value=e?.car||'';$('driver').value=e?.driver||'';$('people').innerHTML=employees.map(x=>`<option ${e?.people?.includes(x.name)?'selected':''}>${esc(x.name)}</option>`).join('');$('editor').scrollIntoView({behavior:'smooth'})}
+window.editEntry=id=>{let e=entries.find(x=>x.id===id);if(e&&(isAdmin()||(e.status==='pending'&&e.owner===current.u)))openEditor(e)};
+$('entryForm').onsubmit=ev=>{ev.preventDefault();let id=$('editId').value,old=entries.find(x=>x.id===id),obj={id:id||String(Date.now()).slice(-6),kind:$('kind').value,date:$('fDate').value,title:$('title').value,departure:$('departure').value,start:$('start').value,returnTime:$('returnTime').value,address:$('address').value,tasks:$('tasks').value,people:[...$('people').selectedOptions].map(x=>x.value),responsible:$('responsible').value,car:$('car').value,driver:$('driver').value,owner:old?.owner||current.u,status:old?.status|| (isAdmin()?'approved':'pending')};if(old){if(!isAdmin()&&old.owner!==current.u)return alert('Нет прав на изменение');if(isAdmin())obj.status=old.status;entries=entries.map(x=>x.id===id?obj:x)}else entries.push(obj);save('upch_entries',entries);$('editor').classList.add('hidden');$('day').value=obj.date;render();};
+window.approve=id=>{if(!isAdmin())return;entries=entries.map(e=>e.id===id?{...e,status:'approved'}:e);save('upch_entries',entries);render();renderPending()};
+window.removeEntry=id=>{if(!isAdmin()||!confirm('Удалить запись?'))return;entries=entries.filter(e=>e.id!==id);save('upch_entries',entries);render();renderPending()};
+function renderPending(){$('pendingList').innerHTML=entries.filter(e=>e.status==='pending').map(card).join('')||'<p class="muted">Нет заявок на подтверждение.</p>'}
+function renderEmployees(){$('employeeList').innerHTML=employees.map((e,i)=>`<div class="employee"><div><b>${esc(e.name)}</b><div class="muted">${esc(e.position)}</div></div><div>${esc(e.phone)}<br>${esc(e.telegram)}</div>${isAdmin()?`<button class="danger" onclick="deleteEmployee(${i})">Удалить</button>`:''}</div>`).join('')||'<p class="muted">Список пока пуст. Добавьте сотрудников, чтобы выбирать их в заявках.</p>'}
+$('addEmployee').onclick=()=>{if(!isAdmin())return;let name=prompt('ФИО сотрудника');if(!name)return;let position=prompt('Должность')||'',phone=prompt('Телефон')||'',telegram=prompt('Telegram')||'';employees.push({name,position,phone,telegram});save('upch_employees',employees);renderEmployees()};
+window.deleteEmployee=i=>{if(isAdmin()&&confirm('Удалить сотрудника?')){employees.splice(i,1);save('upch_employees',employees);renderEmployees()}};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));$('scheduleView').classList.toggle('hidden',tab!=='schedule');$('employeesView').classList.toggle('hidden',tab!=='employees');$('pendingView').classList.toggle('hidden',tab!=='pending');if(tab==='pending')renderPending()});
+if(sessionStorage.getItem('upch_session')){let a=ACCOUNTS.find(x=>x.u===sessionStorage.getItem('upch_session'));if(a){current=a;showApp()}}
+</script></body></html>

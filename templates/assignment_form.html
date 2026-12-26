@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}<section class="section"><h1>{{'Редактирование записи' if event else 'Новая заявка'}}</h1><form method="post" class="formgrid">
+<label class="wide">Название<input name="title" required value="{{event.title if event else ''}}"></label>
+<label>Тип записи<select name="kind"><option value="shoot" {{'selected' if not event or event.kind=='shoot'}}>Основная съёмка — зелёная</option><option value="info" {{'selected' if event and event.kind=='info'}}>Для информации — синяя</option></select></label>
+<label>Дата<input type="date" name="event_date" required value="{{event.event_date.isoformat() if event else ''}}"></label>
+<label>Время выезда<input type="time" name="departure" value="{{event.departure if event else ''}}"></label><label>Начало<input type="time" name="start_time" value="{{event.start_time if event else ''}}"></label><label>Возврат<input type="time" name="return_time" value="{{event.return_time if event else ''}}"></label>
+<label class="wide">Что снимаем / задачи<textarea name="tasks">{{event.tasks if event else ''}}</textarea></label>
+<label class="wide">Участники (выберите из списка; можно несколько)<select name="people_ids" multiple size="6">{% set selected_ids=(event.people_ids|from_json) if event else [] %}{% for p in people %}<option value="{{p.id}}" {{'selected' if p.id|string in selected_ids}}>{{p.full_name}} — {{p.position}}</option>{% endfor %}</select><small>На компьютере Ctrl, на телефоне — выбор нескольких пунктов поддерживается браузером.</small></label>
+<label class="wide">Другие участники / комментарий<input name="people_extra" value="{{event.people_extra if event else ''}}"></label>
+<label>Ответственный<input name="responsible" value="{{event.responsible if event else ''}}"></label><label>Автомобиль<input name="car" value="{{event.car if event else ''}}"></label><label>Водитель<input name="driver" value="{{event.driver if event else ''}}"></label>
+<label class="wide">Адрес выезда<input name="address" value="{{event.address if event else ''}}"></label>
+<div class="wide"><button>Сохранить</button><a class="button secondary" href="{{url_for('index')}}">Отмена</a></div></form></section>{% endblock %}
